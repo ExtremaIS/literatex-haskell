@@ -277,7 +277,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cabal: ['3.0.0.0']
+        cabal: ['3.10.2.0']
         ghc: ['8.8.4']
     steps:
       - name: Checkout
