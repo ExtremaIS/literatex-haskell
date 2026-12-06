@@ -2,3 +2,6 @@ resolver: lts-20.26
 
 packages:
   - .
+
+extra-deps:
+  - optparse-applicative-0.18.1.0

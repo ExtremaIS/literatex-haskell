@@ -4,4 +4,6 @@ packages:
   - .
 
 extra-deps:
+  - optparse-applicative-0.18.1.0
+  - prettyprinter-1.7.1
   - ttc-1.2.1.0

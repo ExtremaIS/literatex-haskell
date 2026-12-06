@@ -26,6 +26,10 @@ following conventions:
 
 ## Unreleased
 
+### Breaking
+
+* Remove support for `optparse-applicative <0.18.1`
+
 ### Non-Breaking
 
 * Bump `optparse-applicative` dependency version upper bound

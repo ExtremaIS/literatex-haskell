@@ -2,7 +2,3 @@ resolver: nightly-2026-12-05
 
 packages:
   - .
-
-flags:
-  literatex:
-    optparse-applicative_ge_0_18: true
