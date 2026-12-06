@@ -11,7 +11,7 @@
 -- projects as required.  If the library grows to a substantial size or others
 -- want to use it, I will reconsider.
 --
--- Revision: 2023-05-26
+-- Revision: 2026-11-28
 ------------------------------------------------------------------------------
 
 {-# LANGUAGE CPP #-}
@@ -29,7 +29,10 @@ module LibOA
     -- $Options
     helper
   , versioner
-    -- * Utilities
+    -- * Commands
+  , command
+  , command_
+  , branchCommand
   , commands
     -- * Help
   , (<||>)
@@ -53,7 +56,7 @@ import Text.PrettyPrint.ANSI.Leijen (Doc)
 #endif
 
 -- https://hackage.haskell.org/package/base
-import Data.List (intersperse, transpose)
+import qualified Data.List as List
 import Data.Maybe (fromMaybe)
 #if !MIN_VERSION_base (4,11,0)
 import Data.Monoid ((<>))
@@ -104,7 +107,7 @@ helper = OA.option helpReader $ mconcat
 helper = OA.abortOption OA.ShowHelpText $ mconcat
     [ OA.short 'h'
     , OA.long "help"
-    , OA.help "show help and exit"
+    , OA.help "show this help text"
     , OA.hidden
     ]
 #endif
@@ -120,7 +123,43 @@ versioner verStr = OA.infoOption verStr $ mconcat
     ]
 
 ------------------------------------------------------------------------------
--- $Utilities
+-- $Commands
+
+-- | Configure a command with options
+command
+  :: String        -- ^ name
+  -> (o -> c)      -- ^ constructor
+  -> OA.Parser o   -- ^ options parser
+  -> OA.InfoMod c  -- ^ information
+  -> OA.Mod OA.CommandFields c
+command name mk parser
+    = OA.command name
+    . OA.info (OA.helper <*> (mk <$> parser))
+
+-- | Configure a command without options
+command_
+  :: String        -- ^ name
+  -> c             -- ^ constructor
+  -> OA.InfoMod c  -- ^ information
+  -> OA.Mod OA.CommandFields c
+command_ name mk
+    = OA.command name
+    . OA.info (OA.helper <*> pure mk)
+
+-- | Configure a branch command
+--
+-- The description shows a list of sub-commands.
+branchCommand
+  :: String       -- ^ name
+  -> (c -> b)     -- ^ constructor
+  -> OA.Parser c  -- ^ command parser
+  -> OA.Mod OA.CommandFields b
+branchCommand name mk parser
+    = command name mk parser
+    . OA.progDesc
+    . ("sub-commands: " ++)
+    . List.intercalate ", "
+    $ commands parser
 
 -- | Get a list of commands for a parser
 commands :: OA.Parser a -> [String]
@@ -156,7 +195,9 @@ table sep rows = Doc.vcat $
     map (fromMaybe empty . foldr go Nothing . zip lengths) rows
   where
     lengths :: [Int]
-    lengths = map ((+) sep . maximum . map (length . fst)) $ transpose rows
+    lengths
+      = map ((+) sep . maximum . map (length . fst))
+      $ List.transpose rows
 
     go :: (Int, (String, Doc -> Doc)) -> Maybe Doc -> Maybe Doc
     go (len, (s, f)) = Just . \case
@@ -169,7 +210,7 @@ table_ sep = table sep . (map . map) (, id)
 
 -- | Vertically space documents with blank lines between them
 vspace :: [Doc] -> Doc
-vspace = mconcat . intersperse (Doc.line <> Doc.line)
+vspace = mconcat . List.intersperse (Doc.line <> Doc.line)
 
 ------------------------------------------------------------------------------
 -- $Compatibility
