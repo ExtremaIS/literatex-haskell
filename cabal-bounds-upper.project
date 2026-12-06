@@ -1,11 +1,11 @@
 packages: ./literatex.cabal
 
-with-compiler: ghc-9.12.4
+with-compiler: ghc-9.14.2
 
 constraints:
     -- https://hackage.haskell.org/package/base
     -- GHC boot library
-    base == 4.21.2.0
+    base == 4.22.1.0
 
     -- https://hackage.haskell.org/package/bytestring
     -- GHC boot library

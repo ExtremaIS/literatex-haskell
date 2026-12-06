@@ -32,6 +32,7 @@ following conventions:
 
 ### Non-Breaking
 
+* Bump `base` dependency version upper bound
 * Bump `optparse-applicative` dependency version upper bound
 
 ## 0.4.0.0 (2025-01-03)
