@@ -2,7 +2,7 @@
 -- |
 -- Module      : LiterateX.Renderer
 -- Description : target renderer
--- Copyright   : Copyright (c) 2021-2025 Travis Cardwell
+-- Copyright   : Copyright (c) 2021-2026 Travis Cardwell
 -- License     : MIT
 --
 -- This module implements the target renderer.

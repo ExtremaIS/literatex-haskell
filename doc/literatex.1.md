@@ -169,7 +169,7 @@ Reporting issues:
     Email: <bugs@extrema.is>
 
 Copyright
-:   Copyright (c) 2021-2025 Travis Cardwell
+:   Copyright (c) 2021-2026 Travis Cardwell
 
 License
 :   The MIT License <https://opensource.org/licenses/MIT>
