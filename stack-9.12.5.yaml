@@ -1,0 +1,4 @@
+resolver: lts-25.2
+
+packages:
+  - .
