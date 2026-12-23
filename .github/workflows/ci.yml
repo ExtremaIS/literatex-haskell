@@ -36,10 +36,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Install Haskell System Dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y binutils-gold
       - name: Setup Haskell
         uses: haskell-actions/setup@v2
         id: setup
@@ -100,10 +96,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Install Haskell System Dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y binutils-gold
       - name: Setup Haskell
         uses: haskell-actions/setup@v2
         id: setup
@@ -151,10 +143,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Install Haskell System Dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y binutils-gold
       - name: Setup Haskell
         uses: haskell-actions/setup@v2
         id: setup
@@ -212,10 +200,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Install Haskell System Dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y binutils-gold
       - name: Setup Haskell
         uses: haskell-actions/setup@v2
         id: setup
@@ -273,10 +257,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Install Haskell System Dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y binutils-gold
       - name: Setup Haskell
         uses: haskell-actions/setup@v2
         id: setup
