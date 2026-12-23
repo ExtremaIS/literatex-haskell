@@ -1,4 +1,4 @@
-resolver: lts-24.70
+resolver: lts-24.73
 
 packages:
   - .
